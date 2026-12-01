@@ -1,0 +1,46 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local RunService = game:GetService("RunService")
+ 
+local fS = 1.2
+local B = 0.58 * fS
+local U = 0.2 * fS
+ 
+local meshPart = Instance.new("Part")
+meshPart.Name = "Mesh"
+meshPart.Size = Vector3.new(1,1,1)
+meshPart.CanCollide = false
+meshPart.Massless = true
+meshPart.Anchored = false
+meshPart.Transparency = 0
+meshPart.Parent = character
+ 
+local meshSpecial = Instance.new("SpecialMesh")
+meshSpecial.MeshType = Enum.MeshType.FileMesh
+meshSpecial.MeshId = "rbxassetid://7606070501"
+meshSpecial.TextureId = ""
+meshSpecial.Scale = Vector3.new(1.2, 1.2, 1)
+meshSpecial.Parent = meshPart
+ 
+local rootPart = character:FindFirstChild("Torso") or character:FindFirstChild("UpperTorso")
+if rootPart then
+	local weld = Instance.new("Weld")
+	weld.Part0 = rootPart
+	weld.Part1 = meshPart
+	weld.C0 = CFrame.new(0, U, -B) * CFrame.Angles(0, math.rad(-90), 0)
+	weld.Parent = meshPart
+end
+ 
+task.spawn(function()
+	while task.wait(0.1) do
+		local shirt = character:FindFirstChildOfClass("Shirt")
+		if shirt then
+			meshSpecial.TextureId = shirt.ShirtTemplate
+		else
+			local rootColor = rootPart and rootPart.Color or Color3.new(1,1,1)
+			meshPart.Color = rootColor
+			meshSpecial.TextureId = ""
+		end
+	end
+end)
+warn("Loaded")
